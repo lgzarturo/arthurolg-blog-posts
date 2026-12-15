@@ -30,7 +30,7 @@ El problema surge cuando el mercado cambia o cuando la tecnología en la que te 
 Los fundamentos no son la sintaxis de un lenguaje en particular. Los fundamentos son las estructuras sobre las que se sostiene toda la computación:
 
 - **Estructuras de datos y su complejidad temporal/espacial**: Entender cuándo usar un mapa hash en lugar de una lista enlazada o un árbol equilibrado.
-- **Protocolos de comunicación y redes**: Comprender qué sucede realmente debajo de HTTP/3, TCP/IP, websockets o llamadas RPC.
+- **Protocolos de comunicación y redes**: Comprender qué sucede realmente debajo de HTTP/3, TCP/IP, websockets o llamadas RPC. Para ver cómo se relacionan las capas de transporte y aplicación, consulta el [hito de QUIC y HTTP/3](https://chronology.appsutiles.dev/#http3-quic).
 - **Gestión de memoria y concurrencia**: Saber cómo el sistema operativo administra procesos, hilos, memoria heap/stack y condiciones de carrera.
 - **Modelado de datos y consistencia**: Conocer la diferencia entre transacciones ACID, modelos eventualmente consistentes y cómo indexar adecuadamente una base de datos.
 

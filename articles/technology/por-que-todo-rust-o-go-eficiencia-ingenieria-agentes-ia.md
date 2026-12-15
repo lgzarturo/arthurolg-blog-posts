@@ -103,3 +103,7 @@ Si quieres comentar o compartir tu experiencia, escríbeme en [X (@algforge)](ht
 - [Go Fuzzing — The Go Programming Language](https://go.dev/doc/security/fuzz/)
 - [Polars User Guide — Polars](https://docs.pola.rs/)
 - [Architecture — Pydantic Documentation](https://pydantic.dev/docs/validation/latest/internals/architecture/)
+
+## Siguiente paso
+
+Revisa el [ejemplo de Spring Boot y Kotlin en CodeConductor](https://github.com/lgzarturo/codeconductor/tree/main/examples/spring-boot-kotlin). Compara la tarjeta de tarea con el informe de revisión para ver cómo se documenta la verificación de un cambio.

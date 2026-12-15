@@ -15,6 +15,8 @@ La tecnología frontend ha experimentado una evolución sorprendente desde el in
 
 **1989 - WWW y HTML:** La World Wide Web fue inventada en 1989 por Tim Berners-Lee como una plataforma para compartir información. En su forma inicial, la web era poco más que texto plano, ya que el HTML, su lenguaje subyacente, se diseñó con un enfoque en la estructura y no en el estilo o la interactividad. HTML permitió crear un sistema de enlaces y organizar contenido, dando paso a los primeros sitios web.
 
+Para el contexto de CERN y la propuesta original, consulta el [hito de la World Wide Web](https://chronology.appsutiles.dev/#propuesta-world-wide-web).
+
 **1994 - CSS:** A medida que la web crecía, los desarrolladores buscaron formas de mejorar la apariencia de sus páginas. Con HTML solo, el diseño visual era limitado y poco consistente. La introducción de CSS (*Cascading Style Sheets*) en 1994 resolvió esta necesidad al separar el contenido de su presentación. Con CSS, los desarrolladores podían aplicar estilos a elementos HTML, permitiendo que los sitios fueran visualmente atractivos y uniformes.
 
 > HTML y CSS establecieron las bases de la web, pero tenían limitaciones claras. HTML era estático y CSS, aunque poderoso, era insuficiente para las demandas de personalización y dinamismo que los usuarios y empresas comenzaban a exigir. Esta fundación rígida y limitada llevó a la creación de herramientas que ampliaron las capacidades de los desarrolladores para construir experiencias web interactivas.
