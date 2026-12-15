@@ -135,3 +135,7 @@ El sistema debe conectarse sin problemas con otros componentes tecnológicos del
 > Además, el Loyalty Center es una solución estratégica diseñada para gestionar de manera integral los perfiles de los huéspedes, administrar su saldo de puntos y optimizar los beneficios ofrecidos en los programas de lealtad. Esta herramienta no solo permite personalizar las recompensas según las preferencias y comportamientos de los clientes, sino que también proporciona un nivel avanzado de seguimiento y análisis, ofreciendo un panorama detallado sobre los ingresos generados y los beneficios entregados. Con esta visión integral, las empresas pueden tomar decisiones informadas para ajustar sus estrategias y maximizar el impacto tanto en la experiencia del cliente como en la rentabilidad del programa.
 
 Los programas de lealtad son esenciales porque crean relaciones más sólidas entre las marcas y los consumidores, mejoran la experiencia general y fomentan una conexión emocional que trasciende las transacciones. En un mundo donde los clientes tienen múltiples opciones, ofrecer un programa de lealtad bien diseñado puede ser la clave para destacar, fidelizar y crecer.
+
+## Siguiente paso
+
+Lee el [caso de migración del programa de lealtad](https://lgzarturo.com/casos-de-estudio/programa-de-lealtad/) para ver cómo se planificó el cambio por etapas y cómo contactar conmigo.
