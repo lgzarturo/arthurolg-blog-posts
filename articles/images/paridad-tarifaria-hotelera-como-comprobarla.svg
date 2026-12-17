@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Paridad tarifaria hotelera</title>
+  <desc id="desc">Ejemplo ficticio: web del hotel 4,890 MXN y agencia en línea 4,988 MXN, por la misma estancia.</desc>
+  <rect width="1200" height="630" fill="#111827"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="72" y="86" fill="#93c5fd" font-size="25" font-weight="700">CANAL DIRECTO · INTELIGENCIA TARIFARIA</text>
+    <text x="72" y="162" fill="#f8fafc" font-size="56" font-weight="700">Paridad tarifaria hotelera</text>
+    <text x="72" y="214" fill="#cbd5e1" font-size="28">Misma estancia, mismas condiciones, precio total.</text>
+    <rect x="72" y="275" width="506" height="205" rx="22" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
+    <rect x="622" y="275" width="506" height="205" rx="22" fill="#23354a" stroke="#94a3b8" stroke-width="2"/>
+    <text x="104" y="345" fill="#bfdbfe" font-size="28" font-weight="700">WEB DEL HOTEL</text>
+    <text x="104" y="427" fill="#f8fafc" font-size="54" font-weight="700">4,890 MXN</text>
+    <text x="654" y="345" fill="#cbd5e1" font-size="28" font-weight="700">AGENCIA EN LÍNEA</text>
+    <text x="654" y="427" fill="#f8fafc" font-size="54" font-weight="700">4,988 MXN</text>
+    <text x="72" y="553" fill="#93c5fd" font-size="27">Ejemplo ficticio · diferencia: 98 MXN</text>
+  </g>
+</svg>
