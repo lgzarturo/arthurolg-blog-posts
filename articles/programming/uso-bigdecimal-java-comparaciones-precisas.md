@@ -1,13 +1,29 @@
 ---
-title: Comparaciones Precisas para Evitar Errores con Double
+title: "BigDecimal en Java: cuándo usar compareTo() y equals()"
 image: https://raw.githubusercontent.com/lgzarturo/arthurolg-blog-posts/refs/heads/main/articles/images/bigdecimal-representa-monedas-double-calculos-cientificos.webp
-description: Por qué usar BigDecimal en Java para realizar comparaciones precisas en cantidades monetarias. Aprende a evitar los errores de precisión comunes con double y a mejorar la exactitud en tus aplicaciones financieras con esta guía práctica.
+description: "Compara importes con BigDecimal en Java: entiende por qué compareTo() considera iguales 2.0 y 2.00, cuándo usar equals() y cómo evitar errores con double."
 author: Arturo López
 date: 2024-11-14
 label: Java
 ---
 
-En este artículo, aprenderás por qué es importante usar `BigDecimal` en Java para realizar comparaciones precisas. Verás cómo evitar los errores de precisión comunes con `double` y mejorar la exactitud para evitar problemas en las validaciones de cuando se representan cantidades monetarias.
+Si comparas dos importes en la misma moneda, `2.0` y `2.00` representan el mismo valor, pero tienen distinta escala. Con `BigDecimal`, esa diferencia decide qué método usar:
+
+```java
+import java.math.BigDecimal;
+
+class CompararImportes {
+    public static void main(String[] args) {
+        var a = new BigDecimal("2.0");
+        var b = new BigDecimal("2.00");
+
+        System.out.println(a.compareTo(b) == 0); // true
+        System.out.println(a.equals(b));        // false
+    }
+}
+```
+
+Usa `compareTo() == 0` cuando importa la igualdad numérica. Usa `equals()` cuando también importa la escala, es decir, cuántos decimales conserva el valor en este ejemplo. Construye los importes a partir de texto decimal y aplica el redondeo solo cuando lo exija tu regla de negocio. Consulta el [contrato de BigDecimal en Java](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html).
 
 Por ejemplo si tienes dos cantidades monetarias y deseas compararlas para saber si son iguales, podrías hacer algo como esto:
 
@@ -20,11 +36,11 @@ if (cantidad1 == cantidad2) {
 }
 ```
 
-En este ejemplo es claro que las cantidades `cantidad1` y `cantidad2` son iguales, pero si ejecutas este código, verás que no imprime el mensaje "Las cantidades son iguales". Esto se debe a que los números de punto flotante, como `double`, no siempre pueden representar valores decimales de forma exacta, lo que puede llevar a errores de precisión en comparaciones directas.
+Estos dos literales son distintos y el ejemplo solo muestra que `==` puede distinguir valores muy cercanos. Para ver un efecto del redondeo binario, prueba `0.1 + 0.2 == 0.3`: devuelve `false`, aunque la suma decimal sea 0.3.
 
 > **Nota:** En este caso, `cantidad1` y `cantidad2` son `double`, que es un tipo de dato primitivo en Java para números de punto flotante. Sin embargo, al compararlos directamente, podrías obtener resultados inesperados debido a errores de precisión.
 
-Para comparar valores `Double` en Java evitando falsos positivos debido a las diferencias en los decimales, se puede hacer uso de una tolerancia como una estrategia acertada. Esto es especialmente útil en contextos financieros, donde la precisión es crucial.
+Cuando trabajas con mediciones aproximadas de tipo `double`, una tolerancia definida por el problema puede servir para decidir si dos resultados son suficientemente próximos. No la uses para declarar iguales dos importes monetarios distintos.
 
 La expresión:
 
@@ -130,7 +146,7 @@ Math.ulp() nos permite establecer un umbral de comparación más realista. En lu
 - **Evita problemas de redondeo**: Al considerar el ULP, se tiene en cuenta la naturaleza aproximada de la aritmética de punto flotante.
 - **Mejora la robustez de los cálculos*: Hace que los cálculos numéricos sean más tolerantes a pequeños errores de redondeo.
 
-Math.ulp() ofrece una forma más rigurosa y adaptable de comparar números de punto flotante, y es generalmente preferible a la tolerancia epsilon en la mayoría de los casos. Sin embargo, la tolerancia epsilon puede ser útil en situaciones donde se requiere un control más granular sobre el nivel de precisión.
+`Math.ulp()` describe la separación local entre valores representables. No determina por sí solo cuánto error es aceptable: ese umbral depende de la medición y del cálculo.
 
 Imagina que estás comparando dos medidas de temperatura: 25.001°C y 25.002°C. Si estableces una tolerancia epsilon de 0.001, considerarías que ambas medidas son iguales. Sin embargo, si utilizas Math.ulp(), obtendrás un umbral de comparación más preciso, que podría revelar que las medidas son ligeramente diferentes.
 
