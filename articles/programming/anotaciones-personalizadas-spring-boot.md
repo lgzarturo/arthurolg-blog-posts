@@ -1,11 +1,13 @@
 ---
-title: Anotaciones Personalizadas en Spring Boot - Potencia tu Aplicación y Optimiza tu Código
+title: "Anotaciones personalizadas en Spring Boot: validación con Jakarta"
 image: https://raw.githubusercontent.com/lgzarturo/arthurolg-blog-posts/refs/heads/main/articles/images/potencia-tu-aplicacion-con-las-anotaciones.webp
-description: Entiende cómo las anotaciones personalizadas pueden transformar tu desarrollo en Spring Boot. Aprende a crear y aplicar anotaciones para simplificar la configuración, mejorar la seguridad y optimizar el rendimiento de tu aplicación. Esta guía práctica te enseña desde cero cómo aprovechar todo el poder de las anotaciones en proyectos Java.
+description: "Crea una anotación de validación en Spring Boot con Jakarta Validation, conecta un ConstraintValidator y aplícala a los campos de un DTO."
 author: Arturo López
 date: 2024-11-08
 label: Guía
 ---
+
+Si un DTO necesita rechazar textos nulos, vacíos o compuestos solo por espacios, Spring Boot ya ofrece `@NotBlank`. Si tu aplicación necesita una regla propia, puedes declararla como una anotación y concentrar su lógica en un `ConstraintValidator`. El ejemplo de `@NoVacio`, más abajo, muestra cómo conectar ambas piezas con Jakarta Validation antes de aplicar el mismo enfoque a una regla de negocio.
 
 ### ¿Por qué el equipo de Spring utiliza anotaciones?
 
@@ -667,7 +669,7 @@ En algunas aplicaciones, es útil medir cuánto tiempo toma ejecutar ciertos mé
 
 #### Ejemplo 3: Anotación para Validar Campos No Vacíos en Entradas de Usuario
 
-En una aplicación bancaria, podemos crear una anotación para validar que ciertos campos no sean nulos o vacíos, como el nombre del cliente o el número de cuenta. Para ello, creamos una anotación `@NoVacio`.
+En una aplicación bancaria, podemos crear `@NoVacio` para ilustrar cómo se conecta una restricción con su validador. El ejemplo está pensado para Spring Boot 3 o posterior con `spring-boot-starter-validation`.
 
 1. **Definir la anotación `@NoVacio`:**
 
@@ -676,8 +678,8 @@ En una aplicación bancaria, podemos crear una anotación para validar que ciert
    import java.lang.annotation.Retention;
    import java.lang.annotation.RetentionPolicy;
    import java.lang.annotation.Target;
-   import javax.validation.Constraint;
-   import javax.validation.Payload;
+   import jakarta.validation.Constraint;
+   import jakarta.validation.Payload;
 
    @Target({ ElementType.FIELD, ElementType.PARAMETER })
    @Retention(RetentionPolicy.RUNTIME)
@@ -692,8 +694,8 @@ En una aplicación bancaria, podemos crear una anotación para validar que ciert
 2. **Crear el validador `NoVacioValidator`:**
 
    ```java
-   import javax.validation.ConstraintValidator;
-   import javax.validation.ConstraintValidatorContext;
+   import jakarta.validation.ConstraintValidator;
+   import jakarta.validation.ConstraintValidatorContext;
 
    public class NoVacioValidator implements ConstraintValidator<NoVacio, String> {
 
@@ -702,7 +704,7 @@ En una aplicación bancaria, podemos crear una anotación para validar que ciert
 
        @Override
        public boolean isValid(String valor, ConstraintValidatorContext context) {
-           return valor != null && !valor.trim().isEmpty();
+           return valor != null && !valor.isBlank();
        }
    }
    ```
@@ -721,7 +723,7 @@ En una aplicación bancaria, podemos crear una anotación para validar que ciert
    }
    ```
 
-   **Uso:** La anotación `@NoVacio` permite validar automáticamente que ciertos campos no estén vacíos, simplificando la validación de entrada de datos y centralizando las reglas de negocio.
+   **Uso:** En un controlador de Spring MVC, declara el parámetro del DTO como `@Valid @RequestBody Cliente cliente` e importa `jakarta.validation.Valid`. Spring ejecutará las restricciones al validar la entrada. Instanciar `Cliente` con `new` no ejecuta por sí solo la validación. Si solo necesitas rechazar texto en blanco, usa `@NotBlank`; reserva el validador propio para reglas que no cubran las restricciones existentes.
 
 ## ¿Porque usar anotaciones?
 
