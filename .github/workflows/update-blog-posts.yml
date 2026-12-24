@@ -1,30 +1,33 @@
-# This is a basic workflow to help you get started with Actions
+name: Deploy blog articles
 
-name: CI
-
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+    branches: [main]
 
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+permissions: {}
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  # This workflow contains a single job called "build"
-  build:
-    # The type of runner that the job will run on
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
+    timeout-minutes: 2
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v4
-
-      # Triggering a Deploy Hook arthurolg.com
-      - name: Run a one-line script
-        run: curl -X POST https://api.vercel.com/v1/integrations/deploy/prj_6qSYOB2ygxDY0sj1hxH5J2PNpOOz/dmvtehEDxe
+      - name: Request production deploy
+        shell: bash
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [[ -z "$VERCEL_DEPLOY_HOOK_URL" ]]; then
+            echo "::error::Set the VERCEL_DEPLOY_HOOK_URL Actions secret before merging."
+            exit 1
+          fi
+          case "$VERCEL_DEPLOY_HOOK_URL" in
+            https://api.vercel.com/v1/integrations/deploy/*) ;;
+            *)
+              echo "::error::VERCEL_DEPLOY_HOOK_URL must contain a Vercel Deploy Hook URL."
+              exit 1
+              ;;
+          esac
+          curl --fail --silent --show-error --output /dev/null \
+            --connect-timeout 10 --max-time 30 --proto '=https' \
+            --request POST -- "$VERCEL_DEPLOY_HOOK_URL"
